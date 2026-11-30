@@ -1,0 +1,177 @@
+/* Dark variant styling for 3D racing game */
+html[data-variant="dark"] {
+  background-color: var(--page);
+  color: var(--text);
+  font-family: var(--font-body);
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+body, #game-container {
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  position: relative;
+  background-color: var(--page);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+#gameCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+  touch-action: none;
+  background-color: #000000;
+}
+
+#ui {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  user-select: none;
+}
+
+#menu, #raceUI {
+  position: absolute;
+  background: rgba(0, 0, 0, 0.7);
+  border-radius: var(--radius);
+  padding: var(--space-4);
+  color: var(--text);
+  width: 90vw;
+  max-width: 480px;
+  margin: var(--space-5);
+  pointer-events: auto;
+  user-select: auto;
+}
+
+#menu {
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+h1 {
+  font-family: var(--font-display);
+  font-weight: var(--fw-display);
+  margin-bottom: var(--space-3);
+  font-size: var(--fs-xl);
+  text-align: center;
+}
+
+.selector {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  margin-bottom: var(--space-4);
+  gap: var(--space-3);
+}
+
+.selector .item {
+  min-width: 80px;
+  cursor: pointer;
+  border: 2px solid transparent;
+  border-radius: var(--radius-sm);
+  padding: var(--space-2);
+  background: var(--surface-2);
+  color: var(--text);
+  user-select: none;
+  text-align: center;
+  flex: 0 0 auto;
+  transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.selector .item.selected {
+  border-color: var(--primary);
+  background-color: var(--surface-accent);
+  color: var(--on-primary);
+}
+
+button {
+  background-color: var(--primary);
+  color: var(--on-primary);
+  border: none;
+  border-radius: var(--radius-pill);
+  padding: var(--space-3) var(--space-6);
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-md);
+  cursor: pointer;
+  display: block;
+  margin: 0 auto;
+  width: fit-content;
+  user-select: none;
+  box-shadow: var(--shadow-2);
+  transition: background-color 0.3s ease;
+}
+
+button:focus {
+  outline: var(--ring);
+  outline-offset: 2px;
+}
+
+button:hover {
+  background-color: var(--primary-dark, hsl(var(--accent-h), var(--accent-s), calc(var(--accent-l) - 10%)));
+}
+
+#lapCounter, #position, #timer {
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-medium);
+  margin-bottom: var(--space-3);
+  text-align: center;
+}
+
+#raceUI {
+  top: var(--space-5);
+  right: var(--space-5);
+  width: 200px;
+  padding: var(--space-4);
+}
+
+#quitRace {
+  background-color: var(--danger);
+  color: var(--on-danger);
+  margin-top: var(--space-4);
+}
+
+#loadingScreen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.9);
+  color: var(--text);
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-semibold);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  user-select: none;
+  pointer-events: auto;
+  z-index: 1000;
+}
+
+@media (max-width: 480px) {
+  #menu, #raceUI {
+    width: 95vw;
+    max-width: none;
+    font-size: var(--fs-sm);
+    padding: var(--space-3);
+  }
+  #menu h1 {
+    font-size: var(--fs-lg);
+  }
+}

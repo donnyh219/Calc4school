@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en" data-variant="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>3D Racing Game</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game-container">
+    <canvas id="gameCanvas" tabindex="0"></canvas>
+    <div id="ui">
+      <div id="menu">
+        <h1>Choose Your Car</h1>
+        <div id="carSelector" class="selector"></div>
+        <h1>Choose Track</h1>
+        <div id="trackSelector" class="selector"></div>
+        <button id="startRace">Start Race</button>
+      </div>
+      <div id="raceUI" hidden>
+        <div id="lapCounter">Lap 0 / 3</div>
+        <div id="position">Position: 1 / 8</div>
+        <div id="timer">00:00.000</div>
+        <button id="quitRace">Quit</button>
+      </div>
+      <div id="loadingScreen">Loading assets, please wait...</div>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.152.2/examples/js/controls/OrbitControls.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.152.2/examples/js/libs/stats.min.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
